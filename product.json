@@ -1,0 +1,53 @@
+{
+  "name": "KinKeeper",
+  "shortName": "KinKeeper",
+  "tagline": "Local-first family care coordination with AI weekly summaries",
+  "description": "Coordinate care for the people you look after in one local place: add family members, log medication, appointments and care tasks, see today's medication and care schedule, and get an AI weekly summary from your own records. Bring your own Gemini key: requests go directly from your browser to the provider. All data stays on your device. No servers, no accounts, no telemetry.",
+  "theme": "#e11d48",
+  "category": "Health & Fitness",
+  "price": 24.99,
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "card",
+  "free": { "text": "Care for 1 family member, log up to 20 care events per week, plus 3 AI weekly summaries per month", "aiLimit": "up to 3 AI weekly summaries per month" },
+  "pro": { "text": "Everything in Free, no weekly or monthly limits, unlimited family members and a full care log export", "price": "$24.99 once" },
+  "features": [
+    "Family profile: name, relation, care role and birth year",
+    "Care events: medication, appointment, care task and other, with time and notes",
+    "Medication reminders: name, dose and daily schedule, with a today list",
+    "AI weekly summary from your own records (bring your own Gemini key)",
+    "Care task assignment to a family member",
+    "CSV export of your care log (Pro)",
+    "All data stays on your device (IndexedDB, offline first)",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB); nothing is uploaded" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini - we are not in the middle" },
+    { "label": "Export", "value": "CSV export of the care log (Pro)" },
+    { "label": "Price", "value": "$24.99 one-time (Pro); Free tier with soft limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "KinKeeper vs subscription care platforms",
+    "headers": ["KinKeeper", "Subscription care platforms"],
+    "rows": [
+      ["$24.99 once", "$30-80/year"],
+      ["100% on-device log", "Cloud account required"],
+      ["AI summary with your own key", "AI bundled in the subscription"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my family care data stored?", "a": "On your device in IndexedDB. Nothing is uploaded, and the app works offline." },
+    { "q": "How does the AI weekly summary work?", "a": "It uses a bring-your-own-key model. Your recent care records are sent straight from your browser to the provider you configure (Gemini); we are not in the middle and we do not store the request." },
+    { "q": "Is this medical advice?", "a": "No. KinKeeper is a care coordination log and planning aid. Medication reminders and the AI summary are informational; always follow the guidance of your family member's care team." },
+    { "q": "Is there a free version?", "a": "Yes - 1 family member, up to 20 care events per week and 3 AI weekly summaries per month are free. Pro removes the limits and adds unlimited members and CSV export." },
+    { "q": "How much is Pro?", "a": "$24.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + a fully on-device family care log + an AI weekly summary from your own records.",
+  "keywords": ["family care", "caregiver", "care coordination", "medication reminder", "care log", "family health", "caregiver app", "care schedule", "local", "offline", "privacy", "ai care summary"],
+  "jsonldType": "SoftwareApplication",
+  "social": "KinKeeper: coordinate family care locally - medication, appointments and tasks in one log, with an AI weekly summary, $24.99 once.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
