@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Coordinate care for the people you look after in one local place: add family members, log medication, appointments and care tasks, see today's medication and care schedule, and get an AI weekly summary from your own records. Bring your own Gemini key: requests go directly from your browser to the provider. All data stays on your device. No servers, no accounts, no telemetry." />
+  <title>KinKeeper — Local-first family care coordination with AI weekly summaries</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#e11d48" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>KinKeeper</h1>
+        <p class="tagline">Local-first family care coordination with AI weekly summaries</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">KinKeeper — Local-first family care coordination with AI weekly summaries. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "KinKeeper",
+  "modules": [
+    "db",
+    "stats",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "kinkeeper",
+    "pro"
+  ],
+  "primaryTab": "kinkeeper",
+  "modulesCfg": {
+    "db": {
+      "name": "kinkeeper",
+      "version": 1,
+      "stores": [
+        {
+          "name": "members",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        },
+        {
+          "name": "events",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "date",
+              "keyPath": "date"
+            },
+            {
+              "name": "memberId",
+              "keyPath": "memberId"
+            },
+            {
+              "name": "type",
+              "keyPath": "type"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        },
+        {
+          "name": "medications",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "name",
+              "keyPath": "name"
+            },
+            {
+              "name": "memberId",
+              "keyPath": "memberId"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "events",
+      "metrics": [
+        {
+          "key": "count",
+          "label": "Care events",
+          "op": "count"
+        }
+      ],
+      "table": {
+        "title": "By event type",
+        "columns": [
+          "Type",
+          "Events",
+          "Minutes"
+        ],
+        "rows": "cat",
+        "groupBy": "type",
+        "sumField": "minutes"
+      }
+    },
+    "settings": {
+      "storageKey": "kinkeeper_ai_key",
+      "providers": [
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
+      ]
+    },
+    "limit": {
+      "prefix": "kinkeeper_ai_",
+      "max": 3
+    },
+    "kinkeeper": {
+      "weeklyEvents": 20,
+      "freeMembers": 1,
+      "maxMembers": 20
+    }
+  },
+  "ai": {
+    "required": [
+      "summary"
+    ],
+    "prompt": "You are a family care coordinator. Based on the care records below, write a short weekly summary for the family: what happened, what needs attention, and suggested follow-up. Use only the records provided; do not invent medical facts and do not give medical advice. Respond with JSON only: {\"summary\":\"2-4 sentences\",\"highlights\":[\"line 1\",\"line 2\"],\"followUp\":[\"suggestion 1\",\"suggestion 2\"]}. Return JSON only.",
+    "mock": {
+      "summary": "Weekly summary generated from your own care records (demo). It reflects medication, appointment and care task entries only.",
+      "highlights": [
+        "Medication and appointment entries are on the record.",
+        "Care tasks were assigned and logged."
+      ],
+      "followUp": [
+        "Confirm the next appointment with the care team.",
+        "Review the medication list with the family."
+      ]
+    }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "",
+  "proKey": "kinkeeper",
+  "proPrice": "$24.99",
+  "about": {
+    "name": "KinKeeper",
+    "body": "<p>KinKeeper is a local-first family care coordination log. Add the family members you look after, log medication, appointments, care tasks and other events, see today's medication and care schedule, and get an AI weekly summary from your own records. No accounts, no servers, no telemetry.</p><h3>AI</h3><p>AI weekly summaries use a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows 1 family member, up to 20 care events per week and 3 AI weekly summaries per month (soft limits). Pro removes the limits and adds unlimited family members and CSV export.</p><h3>Scope</h3><p>KinKeeper is a coordination and planning aid, not medical advice and not a clinical system. Medication reminders are informational; always follow the guidance of your family member's care team. v1 does not include multi-user collaboration, shared cloud sync, EHR/insurance integration, clinical monitoring, automated refill or pharmacy ordering, is not a mobile native app, and does not resell a subscription AI.</p>"
+  }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
